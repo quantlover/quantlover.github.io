@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chi Chang, PhD — Precision Data Scientist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chi Chang, PhD</title>
+  <meta name="description" content="Tenured Associate Professor at Michigan State University. Dual-trained psychometrician and biostatistician applying precision measurement and machine learning to health, education, and behavioral science." />
+  <meta name="author" content="Chi Chang, PhD, MS" />
+  <link rel="canonical" href="https://quantlover.github.io/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Chi Chang, PhD" />
+  <meta property="og:description" content="Tenured Associate Professor. Precision measurement, psychometrics, and machine learning for high-stakes decisions in health and education." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quantlover.github.io/" />
+  <meta property="og:image" content="https://quantlover.github.io/assets/chi-chang.jpg" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
   <style>
@@ -28,7 +38,7 @@
 
     /* ── RESET ───────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       font-family: var(--font-body);
       background: var(--paper);
@@ -37,6 +47,7 @@
       line-height: 1.65;
       overflow-x: hidden;
     }
+    body.nav-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
@@ -45,23 +56,29 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(247,244,239,0.9);
+      background: rgba(247,244,239,0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--rule);
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      padding: 0 max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
       height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+      overflow: visible;
     }
     .nav-brand {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sage);
-      font-weight: 500;
+      font-family: var(--font-disp);
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      line-height: 1;
     }
+    .nav-brand em {
+      font-style: italic;
+      color: var(--sage);
+    }
+    .nav-brand:hover { color: var(--ink); }
     .nav-links {
       display: flex;
       gap: 2rem;
@@ -86,6 +103,40 @@
     }
     .nav-links a:hover { color: var(--sage); }
     .nav-links a:hover::after { right: 0; }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 36px;
+      border: 0;
+      border-radius: var(--r);
+      background: var(--sage);
+      color: #fff;
+      padding: 0 12px;
+      cursor: pointer;
+      margin-left: auto;
+      flex-shrink: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: fixed;
+      top: 11px;
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 110;
+      box-shadow: 0 1px 8px rgba(61,90,74,0.25);
+    }
+    @media (min-width: 901px) {
+      .nav-toggle { display: none; }
+    }
+    @media (max-width: 1120px) {
+      .nav-links { gap: 1.05rem; }
+      .nav-links a { font-size: 0.76rem; }
+    }
 
     /* ── HERO ────────────────────────────────────────────────── */
     #home {
@@ -99,7 +150,10 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
+      max-width: 100%;
     }
+    .hero-text > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
     .hero-eyebrow {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -108,6 +162,7 @@
       color: var(--amber);
       margin-bottom: 1.25rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
     }
@@ -186,8 +241,36 @@
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(1.5rem, 3vw, 2.4rem);
+    }
+    .hero-portrait {
+      position: relative;
+      z-index: 2;
+      width: min(300px, 74%);
+      aspect-ratio: 357 / 513;
+      margin-bottom: 1.35rem;
+      border-radius: var(--r);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.18);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+    .cv-updated {
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
     }
     .hero-pattern {
       position: absolute;
@@ -207,7 +290,7 @@
     .hero-bio-card {
       position: relative;
       z-index: 2;
-      padding: clamp(2rem, 4vw, 3.5rem);
+      padding: 0;
       color: rgba(255,255,255,0.9);
       width: 100%;
     }
@@ -245,9 +328,11 @@
     .affil-line {
       font-size: 0.8rem;
       color: rgba(255,255,255,0.65);
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 0.85rem minmax(0, 1fr);
+      align-items: start;
       gap: 0.5rem;
+      overflow-wrap: anywhere;
     }
     .affil-line::before {
       content: '▸';
@@ -288,6 +373,69 @@
       height: 1px;
       background: var(--rule);
       margin-bottom: 0.6rem;
+    }
+
+    /* ── NEWS ────────────────────────────────────────────────── */
+    #news {
+      background: var(--paper);
+      padding-top: clamp(3rem, 5vw, 4.5rem);
+      padding-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
+    #news .section-header { margin-bottom: 1.75rem; }
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--r);
+      padding: 1.4rem 1.6rem 1.5rem;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .news-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+      transform: translateY(-1px);
+    }
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+    .news-date {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .news-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(61,90,74,0.08);
+      border: 1px solid rgba(61,90,74,0.18);
+      border-radius: 2px;
+      padding: 0.12rem 0.5rem;
+    }
+    .news-card h3 {
+      font-family: var(--font-disp);
+      font-size: 1.28rem;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+    .news-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 62ch;
     }
 
     /* ── ABOUT ───────────────────────────────────────────────── */
@@ -395,6 +543,30 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
+    }
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .project-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      border: 1.5px solid var(--sage);
+      border-radius: var(--r);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .project-actions a:hover {
+      background: var(--sage);
+      color: #fff;
     }
     .project-year {
       font-family: var(--font-mono);
@@ -667,19 +839,66 @@
 
     /* ── RESPONSIVE ──────────────────────────────────────────── */
     @media (max-width: 900px) {
-      #home { grid-template-columns: 1fr; }
-      .hero-visual { display: none; }
+      #home { grid-template-columns: 1fr; min-height: auto; max-width: 100%; }
+      .hero-eyebrow { letter-spacing: 0.1em; row-gap: 0.2rem; }
+      .hero-visual {
+        min-height: auto;
+        padding: 1.5rem 1.25rem 1.6rem;
+        overflow: visible;
+      }
+      .hero-text { padding: 2rem 1.25rem 2.6rem; }
+      .hero-portrait { width: min(180px, 46%); margin-bottom: 1rem; }
+      .hero-stats { margin-bottom: 0.85rem; }
+      .affil-line, .stat-label { overflow-wrap: anywhere; }
       .about-grid { grid-template-columns: 1fr; }
       .talks-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .cv-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { gap: 1.2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 58px; left: 0; right: 0;
+        z-index: 105;
+        flex-direction: column;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule);
+        padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        max-height: calc(100vh - 58px);
+        overflow: auto;
+      }
+      .nav-links.is-open { display: flex; min-height: calc(100vh - 58px); }
+      .project-actions a { flex: 1 1 10rem; min-height: 44px; }
+      .nav-links a {
+        display: block;
+        font-size: 0.92rem;
+        padding: 0.85rem 0.15rem;
+        min-height: 44px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .nav-links a::after { display: none; }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
     }
     @media (max-width: 640px) {
-      .nav-links { display: none; }
+      section { padding: 3rem 1.15rem; }
       .cv-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 2.5rem; }
+      h1 { font-size: 2.15rem; }
+      .section-header { gap: 1rem; margin-bottom: 2rem; }
+      .section-title { font-size: 1.7rem; }
+      .hero-tagline { margin-bottom: 1.5rem; }
+      .stat { padding: 0.7rem 0.85rem; }
+      .stat-num { font-size: 1.45rem; }
+      .btn, .btn-cv, .contact-link, .project-actions a { min-height: 44px; }
+      .hero-title { font-size: 0.72rem; letter-spacing: 0.04em; }
+      .pub-item { grid-template-columns: 36px 1fr; gap: 0 0.85rem; }
+      .pub-filter-btn { min-height: 44px; padding: 0.45rem 0.9rem; }
+      .pub-content h4 { overflow-wrap: anywhere; }
+      .news-card h3, .project-card h3, .talk-title { overflow-wrap: anywhere; }
     }
   </style>
 </head>
@@ -687,11 +906,14 @@
 
 <!-- ── NAV ────────────────────────────────────────────────────── -->
 <nav>
-  <div class="nav-brand">quantlover.github.io</div>
-  <ul class="nav-links">
+  <a href="#home" class="nav-brand">Chi <em>Chang</em></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <ul class="nav-links" id="site-nav">
     <li><a href="#home">Home</a></li>
+    <li><a href="#news">News</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="ai-competency-census.html">AI Census</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#talks">Teaching & Talks</a></li>
     <li><a href="#cv">CV</a></li>
@@ -715,6 +937,9 @@
   </div>
   <div class="hero-visual">
     <div class="hero-pattern"></div>
+    <figure class="hero-portrait">
+      <img src="assets/chi-chang.jpg" alt="Portrait of Chi Chang, PhD" width="357" height="513" />
+    </figure>
     <div class="hero-bio-card">
       <div class="hero-stats">
         <div class="stat">
@@ -742,6 +967,28 @@
         <div class="affil-line">Quant Quest — Founder & Owner</div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── NEWS ────────────────────────────────────────────────────── -->
+<section id="news">
+  <div class="section-header">
+    <span class="section-label">News</span>
+    <div>
+      <div class="section-title">Recent <em>updates</em></div>
+    </div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="news-list">
+    <article class="news-card reveal">
+      <div class="news-meta">
+        <time class="news-date" datetime="2026-09">September 2026</time>
+        <span class="news-tag">Invited Talk</span>
+      </div>
+      <h3>Invited to speak at Hokkaido University</h3>
+      <p>I have been invited to Hokkaido University to give a talk on AI and scale development in healthy aging.</p>
+    </article>
   </div>
 </section>
 
@@ -834,6 +1081,22 @@
   </div>
 
   <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-funder">National Census · 2026</div>
+      <h3>U.S. Medical School AI Competency Census</h3>
+      <p>Interactive national census of AI competency courses, curricula, and certificates across LCME-accredited U.S. MD programs, with learning objectives, competency domains, and assessment methods.</p>
+      <div class="project-tags">
+        <span class="tag">AI Competency</span>
+        <span class="tag">Medical Education</span>
+        <span class="tag">National Census</span>
+      </div>
+      <div class="project-actions">
+        <a href="ai-competency-census.html">Open census</a>
+        <a href="AI_Competency_Programs_US_Medical_Schools_2026_1.xlsx" download>Download Excel</a>
+      </div>
+      <div class="project-year">// 2026 → Interactive map</div>
+    </div>
 
     <div class="project-card reveal">
       <div class="project-funder">NBME Funded · 2024–2025</div>
@@ -1469,6 +1732,11 @@ function filterPubs(cat, btn) {
       <h3>// Invited Talks & Presentations</h3>
 
       <div class="talk-item reveal">
+        <div class="talk-title">AI and Scale Development in Healthy Aging</div>
+        <div class="talk-where"><span class="talk-year">2026</span>Hokkaido University, Japan — Invited talk</div>
+      </div>
+
+      <div class="talk-item reveal">
         <div class="talk-title">Precision Medical Education: A Measurement Science Perspective</div>
         <div class="talk-where"><span class="talk-year">2026</span>THISA–AMIA (Taiwan Health Information Society Association)</div>
       </div>
@@ -1680,6 +1948,7 @@ function filterPubs(cat, btn) {
 
   <div class="cv-download reveal">
     <a href="CV_Chi_Chang_Dec2026.pdf" class="btn btn-cv" download>Download Full CV (PDF)</a>
+    <p class="cv-updated">Updated December 2026</p>
   </div>
 </section>
 
@@ -1711,11 +1980,11 @@ function filterPubs(cat, btn) {
           <div class="contact-link-value">chisq@msu.edu</div>
         </div>
       </a>
-      <a href="tel:+15175759990" class="contact-link">
+      <a href="tel:+15173533454" class="contact-link">
         <div class="contact-link-icon">☎</div>
         <div>
           <div class="contact-link-label">Phone</div>
-          <div class="contact-link-value">(517) 575-9990</div>
+          <div class="contact-link-value">(517) 353-3454</div>
         </div>
       </a>
       <a href="https://github.com/quantlover" target="_blank" class="contact-link">
@@ -1738,8 +2007,8 @@ function filterPubs(cat, btn) {
 
 <!-- ── FOOTER ──────────────────────────────────────────────────── -->
 <footer>
-  <div>© 2026 Chi Chang, PhD — quantlover.github.io</div>
-  <div><a href="https://github.com/quantlover" target="_blank">github.com/quantlover</a></div>
+  <div>© 2026 Chi Chang, PhD</div>
+  <div><a href="https://github.com/quantlover" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 
 <!-- ── SCROLL REVEAL JS ────────────────────────────────────────── -->
@@ -1767,6 +2036,25 @@ function filterPubs(cat, btn) {
       a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--sage)' : '';
     });
   });
+
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.querySelector('.nav-links');
+  if (navToggle && navMenu) {
+    const closeNav = () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = 'Menu';
+      navMenu.classList.remove('is-open');
+      document.body.classList.remove('nav-open');
+    };
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      navToggle.textContent = open ? 'Menu' : 'Close';
+      navMenu.classList.toggle('is-open', !open);
+      document.body.classList.toggle('nav-open', !open);
+    });
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+  }
 </script>
 
 </body>
